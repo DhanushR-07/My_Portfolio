@@ -3,6 +3,9 @@ import dhanushAbout from '../assets/dhanush-about.png';
 import hrChatbotPreview from '../assets/projects/hr-ai-chatbot.svg';
 import streamSegmentPreview from '../assets/projects/streamsegment-ai.svg';
 import hospitalBookingPreview from '../assets/projects/hospital-booking.svg';
+import awsCertImg from '../assets/certificates/aws-ai-practitioner.png';
+import datacampCertImg from '../assets/certificates/datacamp-associate-data-analyst.jpg';
+import internbootCertImg from '../assets/certificates/internboot-web-development.jpg';
 
 /**
  * Portfolio configuration & content.
@@ -217,10 +220,11 @@ export const EXPERIENCE_ROWS = [
 export const CERTIFICATIONS = [
   {
     index: '01',
-    title: 'AWS AI Practitioner',
+    title: 'AWS Certified AI Practitioner',
     issuer: 'Amazon Web Services',
     tag: 'CLOUD & AI',
     tilt: '-3.5deg',
+    image: awsCertImg,
   },
   {
     index: '02',
@@ -228,6 +232,7 @@ export const CERTIFICATIONS = [
     issuer: 'DataCamp',
     tag: 'DATA ANALYTICS',
     tilt: '2.5deg',
+    image: datacampCertImg,
   },
   {
     index: '03',
@@ -235,5 +240,6 @@ export const CERTIFICATIONS = [
     issuer: 'InternBoot',
     tag: 'FRONTEND & GIT',
     tilt: '-2deg',
+    image: internbootCertImg,
   },
 ];

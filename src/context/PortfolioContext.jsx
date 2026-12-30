@@ -208,7 +208,19 @@ export function PortfolioProvider({ children }) {
 
   const [certifications, setCertifications] = useState(() =>
     Array.isArray(saved?.certifications) && saved.certifications.length > 0
-      ? normalizeCerts(saved.certifications)
+      ? normalizeCerts(
+          saved.certifications.map((c) => {
+            const match = DEFAULT_CERTIFICATIONS.find(
+              (dc) =>
+                dc.issuer?.toLowerCase() === c.issuer?.toLowerCase() ||
+                dc.title?.toLowerCase() === c.title?.toLowerCase()
+            );
+            return {
+              ...c,
+              image: c.image || match?.image,
+            };
+          })
+        )
       : normalizeCerts(DEFAULT_CERTIFICATIONS)
   );
 
@@ -266,7 +278,17 @@ export function PortfolioProvider({ children }) {
           };
         }),
         internships,
-        certifications,
+        certifications: certifications.map((c) => {
+          const match = DEFAULT_CERTIFICATIONS.find(
+            (dc) =>
+              dc.issuer?.toLowerCase() === c.issuer?.toLowerCase() ||
+              dc.title?.toLowerCase() === c.title?.toLowerCase()
+          );
+          return {
+            ...c,
+            image: match && c.image === match.image ? null : c.image,
+          };
+        }),
       };
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch {
