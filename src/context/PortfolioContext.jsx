@@ -119,6 +119,13 @@ export function PortfolioProvider({ children }) {
         : DEFAULT_PROFILE.socials.linkedin.url,
   }));
 
+  const [resumeUrl, setResumeUrl] = useState(
+    saved?.resumeUrl || DEFAULT_PROFILE.resumeUrl
+  );
+  const [resumeFileName, setResumeFileName] = useState(
+    saved?.resumeFileName || DEFAULT_PROFILE.resumeFileName
+  );
+
   const [skills, setSkills] = useState(() =>
     Array.isArray(saved?.skills) && saved.skills.length > 0
       ? normalizeSkills(saved.skills)
@@ -192,6 +199,12 @@ export function PortfolioProvider({ children }) {
           aboutPortrait === DEFAULT_PROFILE.aboutPortrait ? null : aboutPortrait,
         portraitBW,
         socials,
+        resumeUrl:
+          resumeUrl === DEFAULT_PROFILE.resumeUrl ? null : resumeUrl,
+        resumeFileName:
+          resumeFileName === DEFAULT_PROFILE.resumeFileName
+            ? null
+            : resumeFileName,
         skills,
         softSkills,
         projects: projects.map((p) => {
@@ -216,6 +229,8 @@ export function PortfolioProvider({ children }) {
     aboutPortrait,
     portraitBW,
     socials,
+    resumeUrl,
+    resumeFileName,
     skills,
     softSkills,
     projects,
@@ -247,6 +262,74 @@ export function PortfolioProvider({ children }) {
     setAboutPortrait(DEFAULT_PROFILE.aboutPortrait);
     setPortraitBW(true);
     showToast('Portrait reset to default.');
+  }, [showToast]);
+
+  // Resume actions (PDF upload saved locally or external URL like Google Drive)
+  const updateResumeFile = useCallback(
+    (file) => {
+      if (!file) return;
+      const isPdf =
+        file.type === 'application/pdf' ||
+        file.name.toLowerCase().endsWith('.pdf');
+      if (!isPdf) {
+        showToast('Please select a valid PDF file (.pdf).', 'error');
+        return;
+      }
+      if (file.size > 3.5 * 1024 * 1024) {
+        showToast(
+          'PDF is larger than 3.5 MB. Use a Google Drive link instead.',
+          'error'
+        );
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onerror = () =>
+        showToast('Failed to read the selected PDF file.', 'error');
+      reader.onload = () => {
+        const result = String(reader.result || '');
+        if (!result.startsWith('data:application/pdf')) {
+          showToast('Invalid PDF data.', 'error');
+          return;
+        }
+        setResumeUrl(result);
+        setResumeFileName(file.name || DEFAULT_PROFILE.resumeFileName);
+        showToast(`Resume updated to "${file.name}".`);
+      };
+      reader.readAsDataURL(file);
+    },
+    [showToast]
+  );
+
+  const updateResumeLink = useCallback(
+    (rawUrl, customName) => {
+      const normalized = normalizeExternalUrl(rawUrl);
+      if (!normalized) {
+        showToast('Please enter a valid resume URL.', 'error');
+        return false;
+      }
+      try {
+        const parsed = new URL(normalized);
+        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+          showToast('Resume link must start with https://', 'error');
+          return false;
+        }
+      } catch {
+        showToast('Please enter a valid resume URL.', 'error');
+        return false;
+      }
+      setResumeUrl(normalized);
+      setResumeFileName(customName?.trim() || DEFAULT_PROFILE.resumeFileName);
+      showToast('Resume link updated.');
+      return true;
+    },
+    [showToast]
+  );
+
+  const resetResume = useCallback(() => {
+    setResumeUrl(DEFAULT_PROFILE.resumeUrl);
+    setResumeFileName(DEFAULT_PROFILE.resumeFileName);
+    showToast('Resume reset to default PDF.');
   }, [showToast]);
 
   // Skill actions
@@ -674,6 +757,8 @@ export function PortfolioProvider({ children }) {
       github: DEFAULT_PROFILE.socials.github.url,
       linkedin: DEFAULT_PROFILE.socials.linkedin.url,
     });
+    setResumeUrl(DEFAULT_PROFILE.resumeUrl);
+    setResumeFileName(DEFAULT_PROFILE.resumeFileName);
     setSkills(normalizeSkills(DEFAULT_SKILLS));
     setSoftSkills(DEFAULT_SOFT_SKILLS);
     setProjects(normalizeProjects(DEFAULT_PROJECTS));
@@ -690,6 +775,10 @@ export function PortfolioProvider({ children }) {
           github: { label: 'GitHub', url: socials.github },
           linkedin: { label: 'LinkedIn', url: socials.linkedin },
         },
+        resumeUrl: resumeUrl.startsWith('data:')
+          ? '[custom-uploaded-pdf]'
+          : resumeUrl,
+        resumeFileName,
         heroPortrait:
           heroPortrait === DEFAULT_PROFILE.heroPortrait
             ? 'src/assets/dhanush-hero.png'
@@ -727,6 +816,8 @@ export function PortfolioProvider({ children }) {
     aboutPortrait,
     portraitBW,
     socials,
+    resumeUrl,
+    resumeFileName,
     skills,
     softSkills,
     projects,
@@ -772,6 +863,11 @@ export function PortfolioProvider({ children }) {
       resetPortraits,
       socials,
       updateSocials,
+      resumeUrl,
+      resumeFileName,
+      updateResumeFile,
+      updateResumeLink,
+      resetResume,
       skills,
       softSkills,
       addSkillToCategory,
@@ -812,6 +908,11 @@ export function PortfolioProvider({ children }) {
       resetPortraits,
       socials,
       updateSocials,
+      resumeUrl,
+      resumeFileName,
+      updateResumeFile,
+      updateResumeLink,
+      resetResume,
       skills,
       softSkills,
       addSkillToCategory,

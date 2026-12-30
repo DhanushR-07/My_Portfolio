@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { PROFILE } from '../data/portfolioData';
 import {
   isPlaceholderSocialUrl,
@@ -23,11 +23,22 @@ export function Hero() {
     updatePortrait,
     resetPortraits,
     socials,
+    resumeUrl,
+    resumeFileName,
+    updateResumeFile,
+    updateResumeLink,
+    resetResume,
     showToast,
     stats,
   } = usePortfolio();
 
   const fileInputRef = useRef(null);
+  const resumeInputRef = useRef(null);
+  const [showResumeLinkForm, setShowResumeLinkForm] = useState(false);
+  const [resumeLinkDraft, setResumeLinkDraft] = useState('');
+
+  const isExternalResume =
+    /^https?:\/\//i.test(resumeUrl) && !resumeUrl.startsWith('data:');
 
   const handlePhotoUpload = async (event) => {
     const file = event.target.files?.[0];
@@ -43,6 +54,21 @@ export function Hero() {
       updatePortrait('both', dataUrl);
     } catch (err) {
       showToast(err.message || 'Could not load image.', 'error');
+    }
+  };
+
+  const handleResumeUpload = (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    updateResumeFile(file);
+  };
+
+  const handleSaveResumeLink = (event) => {
+    event.preventDefault();
+    if (updateResumeLink(resumeLinkDraft, resumeFileName)) {
+      setResumeLinkDraft('');
+      setShowResumeLinkForm(false);
     }
   };
 
@@ -108,10 +134,14 @@ export function Hero() {
               </span>
               <span className="hero__pill-label">See My Work</span>
             </a>
+
             <a
-              href={PROFILE.resumeUrl}
-              download={PROFILE.resumeFileName}
+              href={resumeUrl}
+              {...(isExternalResume
+                ? { target: '_blank', rel: 'noopener noreferrer' }
+                : { download: resumeFileName })}
               className="hero__pill hero__pill--outline"
+              title={`Download ${resumeFileName}`}
             >
               <span
                 className="hero__pill-badge hero__pill-badge--dark"
@@ -123,7 +153,69 @@ export function Hero() {
             </a>
           </div>
 
-          {/* Live stat card (updates automatically as projects/certs change) */}
+          {/* Resume changing panel (shown when Edit Portfolio mode is ON) */}
+          {editMode && (
+            <div className="resume-edit-panel">
+              <div className="resume-edit-panel__head">
+                <span className="resume-edit-panel__label">
+                  Active Resume: <strong>{resumeFileName}</strong>
+                </span>
+              </div>
+
+              <div className="resume-edit-panel__actions">
+                <input
+                  ref={resumeInputRef}
+                  type="file"
+                  accept="application/pdf,.pdf"
+                  className="sr-only-input"
+                  onChange={handleResumeUpload}
+                />
+                <button
+                  type="button"
+                  className="photo-edit-btn"
+                  onClick={() => resumeInputRef.current?.click()}
+                >
+                  Upload New PDF
+                </button>
+                <button
+                  type="button"
+                  className="photo-edit-btn photo-edit-btn--ghost"
+                  onClick={() => setShowResumeLinkForm((prev) => !prev)}
+                >
+                  {showResumeLinkForm ? 'Hide Link' : 'Use PDF / Drive Link'}
+                </button>
+                {resumeUrl !== PROFILE.resumeUrl && (
+                  <button
+                    type="button"
+                    className="photo-edit-btn photo-edit-btn--ghost"
+                    onClick={resetResume}
+                  >
+                    Reset Resume
+                  </button>
+                )}
+              </div>
+
+              {showResumeLinkForm && (
+                <form
+                  className="resume-link-form"
+                  onSubmit={handleSaveResumeLink}
+                >
+                  <input
+                    type="text"
+                    className="skill-add-form__input"
+                    placeholder="Paste Google Drive or PDF URL (https://...)"
+                    value={resumeLinkDraft}
+                    onChange={(e) => setResumeLinkDraft(e.target.value)}
+                  />
+                  <button type="submit" className="skill-add-form__btn">
+                    Save Link
+                  </button>
+                </form>
+              )}
+            </div>
+          )}
+
+          {/* Live stat card */}
           <div
             className="hero__stats hero-animate-3"
             role="list"
