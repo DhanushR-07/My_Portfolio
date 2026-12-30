@@ -66,7 +66,7 @@ export function Hero() {
             <a
               href={socials.github}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="hero__social-btn"
               aria-label="GitHub profile"
               title={
@@ -80,7 +80,7 @@ export function Hero() {
             <a
               href={socials.linkedin}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="hero__social-btn"
               aria-label="LinkedIn profile"
               title={

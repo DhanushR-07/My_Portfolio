@@ -31,13 +31,13 @@ export const PROFILE = {
   socials: {
     github: {
       label: 'GitHub',
-      url: 'https://github.com/YOUR-GITHUB-USERNAME',
-      isPlaceholder: true,
+      url: 'https://github.com/DhanushR-07',
+      isPlaceholder: false,
     },
     linkedin: {
       label: 'LinkedIn',
-      url: 'https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME',
-      isPlaceholder: true,
+      url: 'https://www.linkedin.com/in/dhanush-r-5352b135a/',
+      isPlaceholder: false,
     },
   },
   // Create a free form at https://formspree.io/ and paste your form ID below
@@ -105,7 +105,7 @@ export const PROJECTS = [
     image: hrChatbotPreview,
     imageAlt: 'Placeholder wireframe preview for HR AI Chatbot interface',
     isPlaceholderImage: true,
-    repoUrl: 'https://github.com/YOUR-GITHUB-USERNAME/hr-ai-chatbot',
+    repoUrl: 'https://github.com/DhanushR-07',
     liveUrl: '',
   },
   {
@@ -119,7 +119,7 @@ export const PROJECTS = [
     image: streamSegmentPreview,
     imageAlt: 'Placeholder wireframe preview for StreamSegment AI clustering dashboard',
     isPlaceholderImage: true,
-    repoUrl: 'https://github.com/YOUR-GITHUB-USERNAME/streamsegment-ai',
+    repoUrl: 'https://github.com/DhanushR-07',
     liveUrl: '',
   },
   {
@@ -133,7 +133,7 @@ export const PROJECTS = [
     image: hospitalBookingPreview,
     imageAlt: 'Placeholder wireframe preview for Hospital Appointment Booking System',
     isPlaceholderImage: true,
-    repoUrl: 'https://github.com/YOUR-GITHUB-USERNAME/hospital-appointment-booking',
+    repoUrl: 'https://github.com/DhanushR-07',
     liveUrl: '',
   },
 ];

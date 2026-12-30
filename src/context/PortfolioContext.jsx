@@ -98,8 +98,15 @@ export function PortfolioProvider({ children }) {
   );
 
   const [socials, setSocials] = useState(() => ({
-    github: saved?.socials?.github || DEFAULT_PROFILE.socials.github.url,
-    linkedin: saved?.socials?.linkedin || DEFAULT_PROFILE.socials.linkedin.url,
+    github:
+      saved?.socials?.github && !isPlaceholderSocialUrl(saved.socials.github)
+        ? normalizeExternalUrl(saved.socials.github)
+        : DEFAULT_PROFILE.socials.github.url,
+    linkedin:
+      saved?.socials?.linkedin &&
+      !isPlaceholderSocialUrl(saved.socials.linkedin)
+        ? normalizeExternalUrl(saved.socials.linkedin)
+        : DEFAULT_PROFILE.socials.linkedin.url,
   }));
 
   const [skills, setSkills] = useState(() =>
@@ -120,6 +127,10 @@ export function PortfolioProvider({ children }) {
             return {
               ...match,
               ...p,
+              repoUrl:
+                p.repoUrl && !isPlaceholderSocialUrl(p.repoUrl)
+                  ? normalizeExternalUrl(p.repoUrl)
+                  : match?.repoUrl || DEFAULT_PROFILE.socials.github.url,
               image: p.image || match?.image || DEFAULT_PROJECTS[0].image,
             };
           })

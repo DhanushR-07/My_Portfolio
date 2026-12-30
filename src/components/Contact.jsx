@@ -267,7 +267,7 @@ export function Contact() {
                 <a
                   href={socials.linkedin}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="contact__social-row"
                   title={socials.linkedin}
                 >
@@ -292,7 +292,7 @@ export function Contact() {
                 <a
                   href={socials.github}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="contact__social-row"
                   title={socials.github}
                 >
