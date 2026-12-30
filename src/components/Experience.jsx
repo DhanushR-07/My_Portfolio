@@ -5,6 +5,7 @@ import './Experience.css';
 
 export function Experience() {
   const {
+    canEdit,
     editMode,
     setEditMode,
     internships,
@@ -32,7 +33,7 @@ export function Experience() {
     highlights: '',
   });
 
-  const showControls = editMode || manageOpen;
+  const showControls = canEdit && (editMode || manageOpen);
 
   const handleToggle = (id) => {
     setOpenId((prev) => (prev === id ? null : id));
@@ -96,22 +97,24 @@ export function Experience() {
               experience — click any numbered row to expand full details and
               responsibilities.
             </p>
-            <button
-              type="button"
-              className={`skills__manage-btn ${
-                showControls ? 'skills__manage-btn--active' : ''
-              }`}
-              onClick={() => {
-                if (editMode) {
-                  setEditMode(false);
-                  setManageOpen(false);
-                } else {
-                  setManageOpen((prev) => !prev);
-                }
-              }}
-            >
-              {showControls ? 'Done Managing' : '+ Add / Manage Internships'}
-            </button>
+            {canEdit && (
+              <button
+                type="button"
+                className={`skills__manage-btn ${
+                  showControls ? 'skills__manage-btn--active' : ''
+                }`}
+                onClick={() => {
+                  if (editMode) {
+                    setEditMode(false);
+                    setManageOpen(false);
+                  } else {
+                    setManageOpen((prev) => !prev);
+                  }
+                }}
+              >
+                {showControls ? 'Done Managing' : '+ Add / Manage Internships'}
+              </button>
+            )}
           </div>
         </div>
 

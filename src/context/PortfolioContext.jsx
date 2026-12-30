@@ -10,8 +10,27 @@ import {
 } from '../data/portfolioData';
 
 const STORAGE_KEY = 'dhanush_portfolio_store_v1';
+const OWNER_SESSION_KEY = 'dhanush_portfolio_owner_unlocked';
 
 const PortfolioContext = createContext(null);
+
+function detectInitialCanEdit() {
+  if (typeof window === 'undefined') return false;
+  const host = window.location.hostname;
+  // Always show edit controls when running locally during development
+  if (host === 'localhost' || host === '127.0.0.1') {
+    return true;
+  }
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('owner') === '1' || params.get('edit') === '1') {
+    window.sessionStorage.setItem(OWNER_SESSION_KEY, '1');
+    // Clean query string from the address bar so it stays discreet
+    const cleanUrl = `${window.location.pathname}${window.location.hash}`;
+    window.history.replaceState({}, '', cleanUrl);
+    return true;
+  }
+  return window.sessionStorage.getItem(OWNER_SESSION_KEY) === '1';
+}
 
 function loadSavedState() {
   try {
@@ -92,10 +111,42 @@ export function PortfolioProvider({ children }) {
   }
   const saved = savedRef.current;
 
+  const [canEdit, setCanEdit] = useState(detectInitialCanEdit);
   const [editMode, setEditMode] = useState(false);
   const [toast, setToast] = useState(null);
   const [lightbox, setLightbox] = useState(null); // { src, title, subtitle }
   const toastTimerRef = useRef(null);
+
+  const lockOwnerTools = useCallback(() => {
+    window.sessionStorage.removeItem(OWNER_SESSION_KEY);
+    setEditMode(false);
+    setCanEdit(false);
+  }, []);
+
+  // Secret keyboard shortcut (Ctrl+Shift+E or Cmd+Shift+E) to unlock/hide owner tools
+  useEffect(() => {
+    const handleShortcut = (event) => {
+      if (
+        (event.ctrlKey || event.metaKey) &&
+        event.shiftKey &&
+        event.key.toLowerCase() === 'e'
+      ) {
+        event.preventDefault();
+        setCanEdit((prev) => {
+          const next = !prev;
+          if (next) {
+            window.sessionStorage.setItem(OWNER_SESSION_KEY, '1');
+          } else {
+            window.sessionStorage.removeItem(OWNER_SESSION_KEY);
+            setEditMode(false);
+          }
+          return next;
+        });
+      }
+    };
+    window.addEventListener('keydown', handleShortcut);
+    return () => window.removeEventListener('keydown', handleShortcut);
+  }, []);
 
   const [heroPortrait, setHeroPortrait] = useState(
     saved?.heroPortrait || DEFAULT_PROFILE.heroPortrait
@@ -849,6 +900,8 @@ export function PortfolioProvider({ children }) {
 
   const value = useMemo(
     () => ({
+      canEdit,
+      lockOwnerTools,
       editMode,
       setEditMode,
       toast,
@@ -897,6 +950,8 @@ export function PortfolioProvider({ children }) {
       exportJson,
     }),
     [
+      canEdit,
+      lockOwnerTools,
       editMode,
       toast,
       showToast,

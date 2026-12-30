@@ -19,7 +19,8 @@ const isPlaceholderFormspree = (endpoint) =>
   !endpoint || endpoint.includes('YOUR_FORMSPREE_FORM_ID');
 
 export function Contact() {
-  const { editMode, setEditMode, socials, updateSocials } = usePortfolio();
+  const { canEdit, editMode, setEditMode, socials, updateSocials } =
+    usePortfolio();
 
   const [manageLinks, setManageLinks] = useState(false);
   const [linkDraft, setLinkDraft] = useState({
@@ -34,7 +35,7 @@ export function Contact() {
     });
   }, [socials.github, socials.linkedin]);
 
-  const showLinkEditor = editMode || manageLinks;
+  const showLinkEditor = canEdit && (editMode || manageLinks);
 
   const [formData, setFormData] = useState({
     name: '',
@@ -219,22 +220,24 @@ export function Contact() {
             <div className="contact__socials-wrap">
               <div className="contact__socials-head">
                 <span className="contact__label">Profiles</span>
-                <button
-                  type="button"
-                  className={`contact__edit-links-btn ${
-                    showLinkEditor ? 'contact__edit-links-btn--active' : ''
-                  }`}
-                  onClick={() => {
-                    if (editMode) {
-                      setEditMode(false);
-                      setManageLinks(false);
-                    } else {
-                      setManageLinks((prev) => !prev);
-                    }
-                  }}
-                >
-                  {showLinkEditor ? 'Close' : 'Edit LinkedIn / GitHub'}
-                </button>
+                {canEdit && (
+                  <button
+                    type="button"
+                    className={`contact__edit-links-btn ${
+                      showLinkEditor ? 'contact__edit-links-btn--active' : ''
+                    }`}
+                    onClick={() => {
+                      if (editMode) {
+                        setEditMode(false);
+                        setManageLinks(false);
+                      } else {
+                        setManageLinks((prev) => !prev);
+                      }
+                    }}
+                  >
+                    {showLinkEditor ? 'Close' : 'Edit LinkedIn / GitHub'}
+                  </button>
+                )}
               </div>
 
               {showLinkEditor && (

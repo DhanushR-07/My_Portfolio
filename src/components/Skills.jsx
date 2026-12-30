@@ -5,6 +5,7 @@ import './Skills.css';
 
 export function Skills() {
   const {
+    canEdit,
     editMode,
     setEditMode,
     skills,
@@ -28,7 +29,7 @@ export function Skills() {
   });
   const [showNewCatForm, setShowNewCatForm] = useState(false);
 
-  const showControls = editMode || manageOpen;
+  const showControls = canEdit && (editMode || manageOpen);
 
   const handleToggle = (index) => {
     setOpenIndex((prev) => (prev === index ? null : index));
@@ -82,23 +83,25 @@ export function Skills() {
               Select any numbered category to expand the languages, frameworks,
               databases, and tools I work with.
             </p>
-            <button
-              type="button"
-              className={`skills__manage-btn ${
-                showControls ? 'skills__manage-btn--active' : ''
-              }`}
-              onClick={() => {
-                if (editMode) {
-                  setEditMode(false);
-                  setManageOpen(false);
-                } else {
-                  setManageOpen((prev) => !prev);
-                }
-              }}
-              aria-expanded={showControls}
-            >
-              {showControls ? 'Done Managing Skills' : '+ Add / Manage Skills'}
-            </button>
+            {canEdit && (
+              <button
+                type="button"
+                className={`skills__manage-btn ${
+                  showControls ? 'skills__manage-btn--active' : ''
+                }`}
+                onClick={() => {
+                  if (editMode) {
+                    setEditMode(false);
+                    setManageOpen(false);
+                  } else {
+                    setManageOpen((prev) => !prev);
+                  }
+                }}
+                aria-expanded={showControls}
+              >
+                {showControls ? 'Done Managing Skills' : '+ Add / Manage Skills'}
+              </button>
+            )}
           </div>
         </div>
 

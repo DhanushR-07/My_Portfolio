@@ -7,6 +7,7 @@ import './Education.css';
 
 export function Education() {
   const {
+    canEdit,
     editMode,
     setEditMode,
     certifications,
@@ -29,7 +30,7 @@ export function Education() {
   const certInputsRef = useRef({});
   const newCertFileRef = useRef(null);
 
-  const showControls = editMode || manageOpen;
+  const showControls = canEdit && (editMode || manageOpen);
 
   const handleCertImageUpload = async (certIndex, event) => {
     const file = event.target.files?.[0];
@@ -89,22 +90,24 @@ export function Education() {
             {String(certifications.length).padStart(2, '0')}
           </span>
           <div className="education__top-right">
-            <button
-              type="button"
-              className={`skills__manage-btn ${
-                showControls ? 'skills__manage-btn--active' : ''
-              }`}
-              onClick={() => {
-                if (editMode) {
-                  setEditMode(false);
-                  setManageOpen(false);
-                } else {
-                  setManageOpen((prev) => !prev);
-                }
-              }}
-            >
-              {showControls ? 'Done Managing' : '+ Add Certificates'}
-            </button>
+            {canEdit && (
+              <button
+                type="button"
+                className={`skills__manage-btn ${
+                  showControls ? 'skills__manage-btn--active' : ''
+                }`}
+                onClick={() => {
+                  if (editMode) {
+                    setEditMode(false);
+                    setManageOpen(false);
+                  } else {
+                    setManageOpen((prev) => !prev);
+                  }
+                }}
+              >
+                {showControls ? 'Done Managing' : '+ Add Certificates'}
+              </button>
+            )}
           </div>
         </div>
 

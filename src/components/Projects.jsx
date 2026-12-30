@@ -6,6 +6,7 @@ import './Projects.css';
 
 export function Projects() {
   const {
+    canEdit,
     editMode,
     setEditMode,
     socials,
@@ -34,7 +35,7 @@ export function Projects() {
   const fileInputsRef = useRef({});
   const newProjFileRef = useRef(null);
 
-  const showControls = editMode || manageOpen;
+  const showControls = canEdit && (editMode || manageOpen);
 
   const handleScreenshotUpload = async (projectId, event) => {
     const file = event.target.files?.[0];
@@ -159,22 +160,24 @@ export function Projects() {
                 <span>View All Projects</span>
               </a>
 
-              <button
-                type="button"
-                className={`skills__manage-btn ${
-                  showControls ? 'skills__manage-btn--active' : ''
-                }`}
-                onClick={() => {
-                  if (editMode) {
-                    setEditMode(false);
-                    setManageOpen(false);
-                  } else {
-                    setManageOpen((prev) => !prev);
-                  }
-                }}
-              >
-                {showControls ? 'Done Managing' : '+ Add Screenshots / Projects'}
-              </button>
+              {canEdit && (
+                <button
+                  type="button"
+                  className={`skills__manage-btn ${
+                    showControls ? 'skills__manage-btn--active' : ''
+                  }`}
+                  onClick={() => {
+                    if (editMode) {
+                      setEditMode(false);
+                      setManageOpen(false);
+                    } else {
+                      setManageOpen((prev) => !prev);
+                    }
+                  }}
+                >
+                  {showControls ? 'Done Managing' : '+ Add Screenshots / Projects'}
+                </button>
+              )}
             </div>
           </div>
         </div>
