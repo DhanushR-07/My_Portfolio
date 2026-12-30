@@ -1,0 +1,37 @@
+:root {
+  /* Core Palette */
+  --bg-dark: #0e0e0e;
+  --bg-surface: #141414;
+  --bg-surface-elevated: #1a1a1a;
+  --accent-red-orange: #f7390f;
+  --accent-orange: #ff6a1a;
+  --accent-gradient: linear-gradient(155deg, #f7390f 0%, #ff5714 52%, #ff6a1a 100%);
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --text-muted: #6e6e6e;
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.28);
+
+  /* Typography */
+  --font-display: 'Syne', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-accent: 'Bernadette Rough', 'Kaushan Script', cursive;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing & Layout */
+  --container-max: 1380px;
+  --container-pad: clamp(1.25rem, 4vw, 3.5rem);
+  --section-pad-y: clamp(4.5rem, 8.5vw, 8.5rem);
+  --radius-pill: 9999px;
+  --radius-sm: 4px;
+  --radius-md: 12px;
+
+  /* Motion */
+  --ease-out-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 220ms;
+  --duration-med: 420ms;
+  --duration-slow: 720ms;
+
+  /* Layering */
+  --z-nav: 50;
+  --z-mobile-menu: 60;
+}

@@ -1,0 +1,215 @@
+.about {
+  padding-top: clamp(4.5rem, 8.5vw, 8rem);
+  overflow: clip;
+}
+
+.about__hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: end;
+}
+
+.about__heading-wrap {
+  position: relative;
+  z-index: 2;
+}
+
+.about__heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(2.25rem, 6.1vw, 5.45rem);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+}
+
+.about__line {
+  display: block;
+}
+
+.about__line--overlap {
+  padding-right: clamp(0rem, 16vw, 15rem);
+}
+
+/* Framed orange-background portrait overlapping the heading */
+.about__photo-frame {
+  position: absolute;
+  right: clamp(0rem, 2vw, 2.5rem);
+  bottom: -2.25rem;
+  width: clamp(180px, 21vw, 290px);
+  aspect-ratio: 4 / 5;
+  border: 2px solid var(--text-primary);
+  background: var(--accent-gradient);
+  z-index: 3;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.about__photo-bg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.about__photo {
+  width: 94%;
+  height: 94%;
+  object-fit: contain;
+  object-position: center bottom;
+  transition:
+    transform var(--duration-slow) var(--ease-out-editorial),
+    filter var(--duration-med) ease;
+}
+
+.about__photo--bw {
+  filter: grayscale(100%) contrast(1.1) brightness(1.06);
+}
+
+.about__photo--color {
+  filter: contrast(1.03) brightness(1.02);
+}
+
+.about__photo-edit {
+  position: absolute;
+  bottom: 0.7rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+}
+
+.about__photo-frame:hover .about__photo {
+  transform: scale(1.045);
+}
+
+/* Echo outline letters across top of the framed portrait */
+.about__photo-echo {
+  position: absolute;
+  top: 0.55rem;
+  left: -0.35rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 4.4vw, 4.1rem);
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.78);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Lower bio + stat rows */
+.about__lower {
+  margin-top: clamp(3.5rem, 6.5vw, 5.5rem);
+  padding-top: clamp(2.5rem, 4.5vw, 3.5rem);
+  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.about__bio {
+  max-width: 520px;
+}
+
+.about__bio-text {
+  font-size: clamp(1.05rem, 1.45vw, 1.22rem);
+  line-height: 1.72;
+  color: #e6e6e6;
+  font-weight: 400;
+}
+
+.about__bio-meta {
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* Numbered Stat Rows (inspired by editorial reference) */
+.about__stats {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.about__stat-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  padding-block: clamp(1.15rem, 2.2vw, 1.65rem);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: border-color var(--duration-fast) ease;
+}
+
+.about__stat-row:hover {
+  border-bottom-color: var(--border-strong);
+}
+
+.about__stat-label {
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color var(--duration-fast) ease;
+}
+
+.about__stat-row:hover .about__stat-label {
+  color: var(--text-primary);
+}
+
+.about__stat-value {
+  font-family: var(--font-accent);
+  font-style: normal;
+  font-size: clamp(2.45rem, 4.4vw, 3.85rem);
+  font-weight: 400;
+  line-height: 0.95;
+  color: var(--accent-red-orange);
+}
+
+.about__stat-index {
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  min-width: 1.8rem;
+  text-align: right;
+}
+
+/* Tablet & Mobile */
+@media (max-width: 960px) {
+  .about__photo-frame {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    margin-top: 2rem;
+    width: min(72vw, 280px);
+  }
+
+  .about__line--overlap {
+    padding-right: 0;
+  }
+
+  .about__lower {
+    grid-template-columns: 1fr;
+    margin-top: 2.75rem;
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .about__heading {
+    font-size: clamp(2.25rem, 10.5vw, 3.2rem);
+  }
+
+  .about__stat-row {
+    gap: 1rem;
+  }
+}

@@ -1,0 +1,79 @@
+/* Subtle scroll-triggered fade & slide reveals */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity var(--duration-slow) var(--ease-out-editorial),
+    transform var(--duration-slow) var(--ease-out-editorial);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal--left {
+  transform: translateX(-28px);
+}
+
+.reveal--right {
+  transform: translateX(28px);
+}
+
+.reveal--visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Hero initial entrance */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroScaleIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+.hero-animate-1 {
+  animation: heroFadeUp 0.7s var(--ease-out-editorial) 0.05s both;
+}
+
+.hero-animate-2 {
+  animation: heroFadeUp 0.8s var(--ease-out-editorial) 0.16s both;
+}
+
+.hero-animate-3 {
+  animation: heroFadeUp 0.8s var(--ease-out-editorial) 0.28s both;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal--left,
+  .reveal--right {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-animate-1,
+  .hero-animate-2,
+  .hero-animate-3 {
+    animation: none;
+  }
+}

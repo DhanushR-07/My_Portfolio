@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" fill="none" role="img" aria-label="Portrait placeholder silhouette">
+  <defs>
+    <linearGradient id="rimLight" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#606060" />
+      <stop offset="32%" stop-color="#222222" />
+      <stop offset="100%" stop-color="#0a0a0a" />
+    </linearGradient>
+    <linearGradient id="suitGrad" x1="0.2" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#2c2c2c" />
+      <stop offset="48%" stop-color="#141414" />
+      <stop offset="100%" stop-color="#070707" />
+    </linearGradient>
+    <linearGradient id="collarHighlight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d4d4d4" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#555555" stop-opacity="0.05" />
+    </linearGradient>
+    <radialGradient id="headHighlight" cx="0.38" cy="0.32" r="0.6">
+      <stop offset="0%" stop-color="#525252" />
+      <stop offset="55%" stop-color="#1f1f1f" />
+      <stop offset="100%" stop-color="#0a0a0a" />
+    </radialGradient>
+    <filter id="softGrain" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#000000" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <!-- Editorial studio silhouette cutout (swap with transparent PNG photo) -->
+  <g filter="url(#softGrain)">
+    <!-- Shoulders & upper torso -->
+    <path
+      d="M52 800 C56 672 102 588 188 548 L244 522 L248 456 C250 442 254 424 252 414 L388 414 C386 432 388 462 392 522 L452 548 C538 588 584 672 588 800 Z"
+      fill="url(#suitGrad)"
+    />
+
+    <!-- Subtle lapel and collar geometry -->
+    <path
+      d="M244 522 L320 698 L396 522 L374 510 L320 622 L266 510 Z"
+      fill="#0d0d0d"
+      opacity="0.85"
+    />
+    <path
+      d="M244 522 L276 508 L320 626 L232 612 Z"
+      fill="url(#collarHighlight)"
+      opacity="0.35"
+    />
+    <path
+      d="M396 522 L364 508 L320 626 L408 612 Z"
+      fill="url(#collarHighlight)"
+      opacity="0.18"
+    />
+
+    <!-- Subtle shoulder rim highlight -->
+    <path
+      d="M54 798 C59 676 104 592 188 550 L244 524"
+      stroke="#8a8a8a"
+      stroke-width="2"
+      stroke-opacity="0.45"
+      fill="none"
+    />
+    <path
+      d="M586 798 C581 676 536 592 452 550 L396 524"
+      stroke="#ffffff"
+      stroke-width="1"
+      stroke-opacity="0.12"
+      fill="none"
+    />
+
+    <!-- Neck -->
+    <path
+      d="M258 418 C258 462 254 502 246 524 C272 542 302 552 320 552 C338 552 368 542 394 524 C386 502 382 462 382 418 Z"
+      fill="url(#rimLight)"
+    />
+
+    <!-- Ears -->
+    <ellipse cx="204" cy="306" rx="20" ry="38" fill="#181818" />
+    <ellipse cx="436" cy="306" rx="20" ry="38" fill="#101010" />
+
+    <!-- Head -->
+    <path
+      d="M208 262 C204 152 252 94 320 94 C388 94 436 152 432 262 C430 336 410 404 374 440 C354 459 336 468 320 468 C304 468 286 459 266 440 C230 404 210 336 208 262 Z"
+      fill="url(#headHighlight)"
+    />
+
+    <!-- Sculpted hair silhouette -->
+    <path
+      d="M198 274 C188 186 206 116 254 88 C286 70 336 62 380 82 C422 101 448 158 442 262 C436 270 426 274 424 252 C422 206 408 168 380 150 C346 128 288 134 252 158 C224 176 216 214 214 260 C212 276 202 280 198 274 Z"
+      fill="#0d0d0d"
+    />
+    <!-- Subtle key-light rim along left brow & cheek -->
+    <path
+      d="M210 264 C206 164 250 100 320 96"
+      stroke="#b0b0b0"
+      stroke-width="2"
+      stroke-opacity="0.4"
+      fill="none"
+    />
+    <path
+      d="M210 282 C214 352 232 406 266 438 C284 455 302 464 318 466"
+      stroke="#9c9c9c"
+      stroke-width="1.5"
+      stroke-opacity="0.32"
+      fill="none"
+    />
+  </g>
+
+  <!-- Subtle minimal placeholder badge along bottom hem -->
+  <g transform="translate(320, 738)">
+    <rect x="-112" y="-17" width="224" height="34" rx="17" fill="#0e0e0e" fill-opacity="0.72" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" />
+    <text
+      x="0"
+      y="5"
+      text-anchor="middle"
+      fill="#f5f5f5"
+      fill-opacity="0.88"
+      font-family="Urbanist, system-ui, sans-serif"
+      font-size="11"
+      font-weight="600"
+      letter-spacing="2.2"
+    >REPLACE WITH PHOTO</text>
+  </g>
+</svg>

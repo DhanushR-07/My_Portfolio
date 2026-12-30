@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none" role="img" aria-label="HR AI Chatbot placeholder interface mockup">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1a1a" />
+      <stop offset="100%" stop-color="#0b0b0b" />
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F7390F" />
+      <stop offset="100%" stop-color="#FF6A1A" />
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="600" fill="url(#bg)" />
+  <rect x="44" y="42" width="872" height="516" rx="16" fill="#121212" stroke="#2c2c2c" stroke-width="1.5" />
+
+  <!-- Top window bar -->
+  <line x1="44" y1="92" x2="916" y2="92" stroke="#252525" stroke-width="1" />
+  <circle cx="72" cy="67" r="5" fill="#F7390F" />
+  <circle cx="92" cy="67" r="5" fill="#404040" />
+  <circle cx="112" cy="67" r="5" fill="#404040" />
+  <text x="140" y="72" fill="#e5e5e5" font-family="Urbanist, system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="1.5">HR AI CHATBOT · INTERVIEW SESSION</text>
+  <rect x="782" y="54" width="110" height="26" rx="13" fill="#1f1f1f" stroke="#F7390F" stroke-width="1" />
+  <circle cx="798" cy="67" r="4" fill="#F7390F" />
+  <text x="810" y="71" fill="#ffffff" font-family="Urbanist, system-ui, sans-serif" font-size="11" letter-spacing="1.2">TIMED</text>
+
+  <!-- Left sidebar -->
+  <rect x="44" y="92" width="210" height="466" fill="#0f0f0f" />
+  <line x1="254" y1="92" x2="254" y2="558" stroke="#252525" stroke-width="1" />
+  <text x="68" y="132" fill="#707070" font-family="Urbanist, system-ui, sans-serif" font-size="10" letter-spacing="2">MODULES</text>
+  <rect x="64" y="148" width="170" height="36" rx="8" fill="url(#orange)" />
+  <text x="80" y="171" fill="#ffffff" font-family="Urbanist, system-ui, sans-serif" font-size="12" font-weight="600">AI Interview</text>
+  <rect x="64" y="196" width="170" height="36" rx="8" fill="#181818" />
+  <text x="80" y="219" fill="#a0a0a0" font-family="Urbanist, system-ui, sans-serif" font-size="12">Role-Based Access</text>
+  <rect x="64" y="244" width="170" height="36" rx="8" fill="#181818" />
+  <text x="80" y="267" fill="#a0a0a0" font-family="Urbanist, system-ui, sans-serif" font-size="12">Analytics Dashboard</text>
+  <rect x="64" y="292" width="170" height="36" rx="8" fill="#181818" />
+  <text x="80" y="315" fill="#a0a0a0" font-family="Urbanist, system-ui, sans-serif" font-size="12">PDF Reports</text>
+
+  <rect x="64" y="458" width="170" height="72" rx="10" fill="#161616" stroke="#2a2a2a" stroke-width="1" />
+  <text x="80" y="484" fill="#a0a0a0" font-family="Urbanist, system-ui, sans-serif" font-size="10" letter-spacing="1.4">AUTH STATUS</text>
+  <text x="80" y="509" fill="#ffffff" font-family="Urbanist, system-ui, sans-serif" font-size="13" font-weight="600">JWT Authenticated</text>
+
+  <!-- Main conversation column -->
+  <rect x="284" y="124" width="388" height="76" rx="12" fill="#191919" stroke="#2a2a2a" stroke-width="1" />
+  <text x="304" y="148" fill="#FF6A1A" font-family="Urbanist, system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5">CLAUDE AI INTERVIEWER</text>
+  <rect x="304" y="160" width="330" height="8" rx="4" fill="#3a3a3a" />
+  <rect x="304" y="176" width="248" height="8" rx="4" fill="#2b2b2b" />
+
+  <rect x="342" y="220" width="330" height="68" rx="12" fill="#222222" stroke="#333333" stroke-width="1" />
+  <text x="362" y="244" fill="#a0a0a0" font-family="Urbanist, system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5">CANDIDATE · VOICE INPUT</text>
+  <!-- Waveform bars -->
+  <g fill="#ffffff" opacity="0.85">
+    <rect x="362" y="260" width="4" height="10" rx="2" />
+    <rect x="372" y="254" width="4" height="22" rx="2" />
+    <rect x="382" y="258" width="4" height="14" rx="2" />
+    <rect x="392" y="251" width="4" height="28" rx="2" fill="#F7390F" />
+    <rect x="402" y="255" width="4" height="20" rx="2" fill="#FF6A1A" />
+    <rect x="412" y="259" width="4" height="12" rx="2" />
+    <rect x="422" y="253" width="4" height="24" rx="2" />
+    <rect x="432" y="258" width="4" height="14" rx="2" />
+    <rect x="442" y="261" width="4" height="8" rx="2" />
+  </g>
+  <rect x="466" y="261" width="182" height="8" rx="4" fill="#3a3a3a" />
+
+  <!-- Evaluation panel -->
+  <rect x="284" y="314" width="388" height="150" rx="12" fill="#161616" stroke="#2c2c2c" stroke-width="1" />
+  <text x="304" y="340" fill="#e5e5e5" font-family="Urbanist, system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4">AI ANSWER EVALUATION</text>
+  <rect x="304" y="362" width="348" height="10" rx="5" fill="#252525" />
+  <rect x="304" y="362" width="260" height="10" rx="5" fill="url(#orange)" />
+  <rect x="304" y="390" width="348" height="10" rx="5" fill="#252525" />
+  <rect x="304" y="390" width="210" height="10" rx="5" fill="#d0d0d0" />
+  <rect x="304" y="418" width="348" height="10" rx="5" fill="#252525" />
+  <rect x="304" y="418" width="290" height="10" rx="5" fill="#888888" />
+  <text x="304" y="448" fill="#707070" font-family="Urbanist, system-ui, sans-serif" font-size="10" letter-spacing="1.2">HR · TECHNICAL · CODING</text>
+
+  <!-- Voice input composer -->
+  <rect x="284" y="484" width="388" height="46" rx="23" fill="#1d1d1d" stroke="#333333" stroke-width="1" />
+  <rect x="310" y="503" width="220" height="8" rx="4" fill="#3a3a3a" />
+  <circle cx="648" cy="507" r="15" fill="url(#orange)" />
+  <rect x="645" y="499" width="6" height="11" rx="3" fill="#ffffff" />
+
+  <!-- Right analytics preview column -->
+  <rect x="694" y="124" width="194" height="406" rx="12" fill="#151515" stroke="#282828" stroke-width="1" />
+  <text x="714" y="152" fill="#a0a0a0" font-family="Urbanist, system-ui, sans-serif" font-size="10" letter-spacing="1.5">SESSION FLOW</text>
+  <rect x="714" y="176" width="154" height="88" rx="8" fill="#1c1c1c" />
+  <g fill="#383838">
+    <rect x="730" y="218" width="16" height="32" rx="3" />
+    <rect x="756" y="206" width="16" height="44" rx="3" />
+    <rect x="782" y="196" width="16" height="54" rx="3" fill="#F7390F" />
+    <rect x="808" y="210" width="16" height="40" rx="3" />
+    <rect x="834" y="190" width="16" height="60" rx="3" fill="#FF6A1A" />
+  </g>
+  <rect x="714" y="286" width="154" height="12" rx="4" fill="#2a2a2a" />
+  <rect x="714" y="308" width="120" height="8" rx="4" fill="#222222" />
+  <rect x="714" y="346" width="154" height="68" rx="8" fill="#1c1c1c" />
+  <text x="730" y="376" fill="#e5e5e5" font-family="Urbanist, system-ui, sans-serif" font-size="11" font-weight="600">Export PDF Report</text>
+  <rect x="730" y="390" width="90" height="6" rx="3" fill="#F7390F" />
+
+  <rect x="714" y="476" width="154" height="32" rx="16" fill="#0e0e0e" stroke="#333333" stroke-width="1" />
+  <text x="791" y="496" text-anchor="middle" fill="#a0a0a0" font-family="Urbanist, system-ui, sans-serif" font-size="9" letter-spacing="1.8">SCREENSHOT PLACEHOLDER</text>
+</svg>

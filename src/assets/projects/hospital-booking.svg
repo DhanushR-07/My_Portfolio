@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none" role="img" aria-label="Hospital Appointment Booking System placeholder interface mockup">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#191919" />
+      <stop offset="100%" stop-color="#0b0b0b" />
+    </linearGradient>
+    <linearGradient id="orange3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F7390F" />
+      <stop offset="100%" stop-color="#FF6A1A" />
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="600" fill="url(#bg3)" />
+  <rect x="44" y="42" width="872" height="516" rx="16" fill="#121212" stroke="#2c2c2c" stroke-width="1.5" />
+
+  <!-- Top bar -->
+  <line x1="44" y1="92" x2="916" y2="92" stroke="#252525" stroke-width="1" />
+  <circle cx="72" cy="67" r="5" fill="#F7390F" />
+  <circle cx="92" cy="67" r="5" fill="#404040" />
+  <circle cx="112" cy="67" r="5" fill="#404040" />
+  <text x="140" y="72" fill="#e5e5e5" font-family="Urbanist, system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="1.5">HOSPITAL APPOINTMENT BOOKING · SCHEDULER</text>
+
+  <!-- Left calendar / slot grid -->
+  <rect x="74" y="122" width="516" height="408" rx="12" fill="#161616" stroke="#2a2a2a" stroke-width="1" />
+  <text x="98" y="154" fill="#a0a0a0" font-family="Urbanist, system-ui, sans-serif" font-size="10" letter-spacing="1.8">DOCTOR AVAILABILITY GRID</text>
+  <rect x="98" y="178" width="468" height="36" rx="6" fill="#1d1d1d" />
+  <g fill="#707070" font-family="Urbanist, system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.2">
+    <text x="122" y="200">MON</text>
+    <text x="214" y="200">TUE</text>
+    <text x="304" y="200">WED</text>
+    <text x="398" y="200">THU</text>
+    <text x="492" y="200">FRI</text>
+  </g>
+
+  <!-- Time slot blocks -->
+  <g>
+    <rect x="98" y="232" width="84" height="58" rx="8" fill="#1e1e1e" stroke="#2e2e2e" />
+    <rect x="194" y="232" width="84" height="58" rx="8" fill="url(#orange3)" />
+    <rect x="290" y="232" width="84" height="58" rx="8" fill="#1e1e1e" stroke="#2e2e2e" />
+    <rect x="386" y="232" width="84" height="58" rx="8" fill="#232323" />
+    <rect x="482" y="232" width="84" height="58" rx="8" fill="#1e1e1e" stroke="#2e2e2e" />
+
+    <rect x="98" y="306" width="84" height="58" rx="8" fill="#232323" />
+    <rect x="194" y="306" width="84" height="58" rx="8" fill="#1e1e1e" stroke="#2e2e2e" />
+    <rect x="290" y="306" width="84" height="58" rx="8" fill="#e5e5e5" />
+    <rect x="386" y="306" width="84" height="58" rx="8" fill="#1e1e1e" stroke="#2e2e2e" />
+    <rect x="482" y="306" width="84" height="58" rx="8" fill="url(#orange3)" fill-opacity="0.85" />
+
+    <rect x="98" y="380" width="84" height="58" rx="8" fill="#1e1e1e" stroke="#2e2e2e" />
+    <rect x="194" y="380" width="84" height="58" rx="8" fill="#232323" />
+    <rect x="290" y="380" width="84" height="58" rx="8" fill="#1e1e1e" stroke="#2e2e2e" />
+    <rect x="386" y="380" width="84" height="58" rx="8" fill="#1e1e1e" stroke="#F7390F" />
+    <rect x="482" y="380" width="84" height="58" rx="8" fill="#232323" />
+  </g>
+
+  <text x="236" y="265" text-anchor="middle" fill="#ffffff" font-family="Urbanist, system-ui, sans-serif" font-size="11" font-weight="700">BOOKED</text>
+  <text x="332" y="339" text-anchor="middle" fill="#0e0e0e" font-family="Urbanist, system-ui, sans-serif" font-size="11" font-weight="700">OPEN</text>
+  <text x="428" y="413" text-anchor="middle" fill="#FF6A1A" font-family="Urbanist, system-ui, sans-serif" font-size="10" font-weight="700">SELECTED</text>
+
+  <!-- Legend -->
+  <rect x="98" y="468" width="14" height="14" rx="3" fill="url(#orange3)" />
+  <text x="120" y="479" fill="#a0a0a0" font-family="Urbanist, system-ui, sans-serif" font-size="11">Scheduled</text>
+  <rect x="210" y="468" width="14" height="14" rx="3" fill="#e5e5e5" />
+  <text x="232" y="479" fill="#a0a0a0" font-family="Urbanist, system-ui, sans-serif" font-size="11">Available</text>
+  <rect x="312" y="468" width="14" height="14" rx="3" fill="#232323" stroke="#444444" />
+  <text x="334" y="479" fill="#a0a0a0" font-family="Urbanist, system-ui, sans-serif" font-size="11">Unavailable</text>
+
+  <!-- Right panel: auth + booking + notification -->
+  <rect x="614" y="122" width="272" height="162" rx="12" fill="#161616" stroke="#2a2a2a" stroke-width="1" />
+  <text x="638" y="152" fill="#a0a0a0" font-family="Urbanist, system-ui, sans-serif" font-size="10" letter-spacing="1.8">AUTHENTICATION</text>
+  <rect x="638" y="172" width="224" height="34" rx="6" fill="#202020" />
+  <rect x="638" y="216" width="224" height="34" rx="6" fill="#202020" />
+  <rect x="650" y="185" width="110" height="8" rx="4" fill="#444444" />
+  <rect x="650" y="229" width="84" height="8" rx="4" fill="#444444" />
+
+  <rect x="614" y="304" width="272" height="162" rx="12" fill="#161616" stroke="#F7390F" stroke-width="1" />
+  <circle cx="644" cy="336" r="6" fill="#F7390F" />
+  <text x="660" y="340" fill="#ffffff" font-family="Urbanist, system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1.2">NOTIFICATION</text>
+  <rect x="638" y="362" width="210" height="9" rx="4" fill="#d0d0d0" />
+  <rect x="638" y="382" width="164" height="8" rx="4" fill="#555555" />
+  <rect x="638" y="410" width="116" height="32" rx="16" fill="url(#orange3)" />
+  <text x="696" y="430" text-anchor="middle" fill="#ffffff" font-family="Urbanist, system-ui, sans-serif" font-size="11" font-weight="600">Confirm Slot</text>
+
+  <rect x="614" y="485" width="272" height="32" rx="16" fill="#0e0e0e" stroke="#333333" stroke-width="1" />
+  <text x="750" y="505" text-anchor="middle" fill="#a0a0a0" font-family="Urbanist, system-ui, sans-serif" font-size="9" letter-spacing="1.8">SCREENSHOT PLACEHOLDER</text>
+</svg>
