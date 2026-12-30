@@ -296,6 +296,16 @@
   color: #ffb199;
 }
 
+.contact__mailto-fallback {
+  display: inline-flex;
+  margin-top: 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-orange);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Footer */
 .footer {
   display: flex;

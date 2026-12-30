@@ -101,47 +101,71 @@ export function Contact() {
       return;
     }
 
-    if (isPlaceholderFormspree(PROFILE.formspreeEndpoint)) {
-      setStatus('unconfigured');
-      setFeedback(
-        'Formspree endpoint placeholder detected. Add your form ID in src/data/portfolioData.js to enable live email delivery.'
-      );
-      return;
-    }
+    const useFormspree = !isPlaceholderFormspree(PROFILE.formspreeEndpoint);
+    const targetEndpoint = useFormspree
+      ? PROFILE.formspreeEndpoint
+      : PROFILE.formsubmitEndpoint;
 
     setStatus('submitting');
     setFeedback('');
 
     try {
-      const response = await fetch(PROFILE.formspreeEndpoint, {
+      const payload = useFormspree
+        ? {
+            name: formData.name.trim(),
+            email: formData.email.trim(),
+            message: formData.message.trim(),
+          }
+        : {
+            name: formData.name.trim(),
+            email: formData.email.trim(),
+            message: formData.message.trim(),
+            _subject: `Portfolio message from ${formData.name.trim()}`,
+            _captcha: 'false',
+            _template: 'table',
+          };
+
+      const response = await fetch(targetEndpoint, {
         method: 'POST',
         headers: {
           Accept: 'application/json',
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          name: formData.name.trim(),
-          email: formData.email.trim(),
-          message: formData.message.trim(),
-        }),
+        body: JSON.stringify(payload),
       });
 
-      if (response.ok) {
+      const result = await response.json().catch(() => null);
+      const isSuccess =
+        response.ok &&
+        (useFormspree ||
+          result?.success === true ||
+          result?.success === 'true');
+
+      if (isSuccess) {
         setStatus('success');
-        setFeedback('Thank you for reaching out. Your message has been sent.');
+        setFeedback(
+          'Message sent successfully! Thank you for reaching out — I will get back to you soon.'
+        );
         setFormData({ name: '', email: '', message: '', _gotcha: '' });
       } else {
-        const result = await response.json().catch(() => null);
-        setStatus('error');
-        setFeedback(
-          result?.error ||
-            'Could not send your message right now. Please email me directly instead.'
-        );
+        const msg = String(result?.message || result?.error || '');
+        if (/activat|confirm|verify/i.test(msg)) {
+          setStatus('unconfigured');
+          setFeedback(
+            `One-time activation needed: open ${PROFILE.email} and click the "Activate Form" link from FormSubmit. After that, all messages arrive directly in your inbox.`
+          );
+        } else {
+          setStatus('error');
+          setFeedback(
+            msg ||
+              'Could not send your message right now. Use the email button below to reach me directly.'
+          );
+        }
       }
     } catch {
       setStatus('error');
       setFeedback(
-        'Network error while sending message. Please try again or email me directly.'
+        'Network error while sending message. Please try again or email me directly below.'
       );
     }
   };
@@ -321,7 +345,11 @@ export function Contact() {
           <form
             className="contact__form reveal"
             style={{ '--reveal-delay': '120ms' }}
-            action={PROFILE.formspreeEndpoint}
+            action={
+              isPlaceholderFormspree(PROFILE.formspreeEndpoint)
+                ? `https://formsubmit.co/${PROFILE.email}`
+                : PROFILE.formspreeEndpoint
+            }
             method="POST"
             onSubmit={handleSubmit}
             noValidate
@@ -425,16 +453,28 @@ export function Contact() {
                 </span>
                 <ArrowRightIcon size={16} />
               </button>
-              <span className="contact__powered">Powered by Formspree</span>
+              <span className="contact__powered">
+                Direct email delivery to {PROFILE.email}
+              </span>
             </div>
 
             {feedback && (
-              <p
+              <div
                 className={`contact__feedback contact__feedback--${status}`}
                 role={status === 'error' ? 'alert' : 'status'}
               >
-                {feedback}
-              </p>
+                <p>{feedback}</p>
+                {(status === 'error' || status === 'unconfigured') && (
+                  <a
+                    href={`mailto:${PROFILE.email}?subject=${encodeURIComponent(
+                      `Portfolio inquiry from ${formData.name || 'Visitor'}`
+                    )}&body=${encodeURIComponent(formData.message || '')}`}
+                    className="contact__mailto-fallback"
+                  >
+                    Open in Email App →
+                  </a>
+                )}
+              </div>
             )}
           </form>
         </div>

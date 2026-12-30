@@ -38,7 +38,17 @@ export function normalizeExternalUrl(raw) {
 
 export function isPlaceholderSocialUrl(url) {
   if (!url) return true;
-  return /YOUR-GITHUB-USERNAME|YOUR-LINKEDIN-USERNAME/i.test(url);
+  if (/YOUR-GITHUB-USERNAME|YOUR-LINKEDIN-USERNAME/i.test(url)) return true;
+  try {
+    const parsed = new URL(normalizeExternalUrl(url));
+    return (
+      (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') ||
+      parsed.hostname === 'localhost' ||
+      parsed.hostname === '127.0.0.1'
+    );
+  } catch {
+    return true;
+  }
 }
 
 function normalizeSkills(list) {

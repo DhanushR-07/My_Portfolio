@@ -40,8 +40,10 @@ export const PROFILE = {
       isPlaceholder: false,
     },
   },
-  // Create a free form at https://formspree.io/ and paste your form ID below
+  // Optional: create a free form at https://formspree.io/ and paste your form ID below.
+  // Until then, Contact automatically delivers straight to dhanushraju75@gmail.com via FormSubmit.
   formspreeEndpoint: 'https://formspree.io/f/YOUR_FORMSPREE_FORM_ID',
+  formsubmitEndpoint: 'https://formsubmit.co/ajax/dhanushraju75@gmail.com',
 };
 
 export const NAV_LINKS = [
